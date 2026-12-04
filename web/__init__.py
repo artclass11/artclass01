@@ -1,0 +1,1 @@
+"""Gatherwell web application assets."""

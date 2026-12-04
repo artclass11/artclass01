@@ -1,31 +1,57 @@
-# Project brief
+# Product brief: Gatherwell
 
-## Position
+## Opportunity hypothesis
 
-ArtClass 99 slot 01. Original problem, solution, and commercial positioning
-must be validated before external actions or paid deployment.
+Small community-event organizers often publish only a venue name and a general
+accessibility claim. Guests need the practical, event-specific details needed
+to decide whether and how to attend. Current alternatives tend to focus on
+ticketing/event management or venue directories; the distinct hypothesis is a
+lightweight host-authored access brief that can be shared with any invitation.
 
-## Problem
-- [ ] Research a painful, measurable, recurring problem.
-- [ ] Confirm it is underserved in the selected region and segment.
-- [ ] Define one buyer and one user.
+This is a problem hypothesis, not a validated market-size claim.
 
-## MVP
-- [ ] One workflow with a 5-minute or less learning curve.
-- [ ] One verified source of truth.
-- [ ] One observable success metric.
-- [ ] One bounded failure and recovery path.
+## First customer and user
 
-## Safety
-- [ ] Data minimization.
-- [ ] Secrets outside source control.
-- [ ] Dependency and secret scanning.
-- [ ] Idempotent operations.
-- [ ] Audit log and kill switch.
+- **Buyer:** independent community venue, workshop host, local arts group, or
+  volunteer event organizer.
+- **User:** guest deciding whether the event and journey will work for them,
+  including people with disabilities, older people, families, and people with
+  temporary or situational access needs.
+- **First segment:** small, recurring community workshops that do not use a
+  dedicated event operations team.
 
-## Commercial
-- Acquisition contact: https://www.instagram.com/amormagics/
-- [ ] Proprietary license review.
-- [ ] Trademark and brand clearance.
-- [ ] Regional legal review.
-- [ ] Pricing and support terms.
+## MVP outcome
+
+An organizer can write and share a truthful, useful access brief in under five
+minutes. A guest can quickly find the entrance, route, seating, facilities,
+sensory context, and a way to ask a follow-up question.
+
+## Non-goals
+
+- No ratings, certification, compliance guarantee, or AI-inferred access claim.
+- No venue directory, ticketing, attendee tracking, or account requirement.
+- No collection of guest disability or medical information.
+- No automatic publication or third-party data sharing.
+
+## Success measures
+
+1. At least 8 of 10 pilot organizers complete a brief in under five minutes.
+2. At least 8 of 10 pilot guests can identify the entrance and contact route
+   without organizer assistance.
+3. Guest interviews find no critical misleading or overconfident access claims.
+4. Organizers reuse the brief for a second event without being prompted.
+
+## Originality and IP diligence
+
+The implementation and visual design in this repository were created for this
+project. That is not proof of novelty or freedom to operate. Before commercial
+launch, search relevant products, open-source projects, trademarks, domains,
+and patents; obtain qualified legal advice; and preserve dated authorship
+records. The project name is provisional.
+
+## Deployment gate
+
+Use the static app/API prototype for moderated research only. Before production:
+review privacy, accessibility with disabled participants, abuse and content
+moderation, secure hosting, retention, incident response, and jurisdictional
+legal obligations.

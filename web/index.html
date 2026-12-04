@@ -3,21 +3,527 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>artclass01 | ArtClass 99</title>
+  <meta name="theme-color" content="#f5f3ed">
+  <meta name="description" content="Make event access details clear before people arrive. A calm, private-first access brief builder for community hosts.">
+  <title>Gatherwell — make room for everyone</title>
   <style>
-    :root { color-scheme: dark; font-family: Inter, system-ui, sans-serif; }
-    body { margin: 0; background: #090b10; color: #edf2f7; }
-    main { max-width: 760px; margin: 12vh auto; padding: 24px; }
-    .card { border: 1px solid #293141; border-radius: 16px; padding: 32px; background: #11151d; }
-    a { color: #86efac; }
+    :root {
+      color-scheme: light;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #17241f;
+      background: #f5f3ed;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      --ink: #17241f;
+      --muted: #62706a;
+      --line: #dedfd6;
+      --paper: #fffefa;
+      --green: #214f3a;
+      --lime: #d7ed9f;
+      --orange: #e78154;
+      --soft: #edf2e8;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 320px; }
+    button, input, select, textarea { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 3px solid #cf6e44;
+      outline-offset: 3px;
+    }
+    .shell { max-width: 1440px; margin: auto; padding: 0 42px; }
+    header { height: 82px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+    .brand { display: inline-flex; gap: 11px; align-items: center; color: var(--ink); text-decoration: none; font-weight: 750; letter-spacing: -.04em; font-size: 21px; }
+    .brand-mark { width: 31px; height: 31px; display: grid; place-items: center; border-radius: 10px 10px 10px 3px; background: var(--green); color: var(--lime); font-size: 17px; }
+    .header-meta { display: flex; gap: 20px; align-items: center; color: var(--muted); font-size: 13px; }
+    .privacy-pill { display: inline-flex; align-items: center; gap: 7px; padding: 8px 11px; background: #e9eee4; color: #345b44; border-radius: 99px; font-weight: 650; }
+    .hero { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 24px; padding: 45px 0 31px; }
+    .eyebrow { margin: 0 0 12px; color: #53725e; text-transform: uppercase; letter-spacing: .14em; font-size: 11px; font-weight: 750; }
+    h1 { max-width: 720px; margin: 0; font-size: clamp(36px, 5vw, 61px); line-height: .99; letter-spacing: -.065em; font-weight: 690; }
+    .hero-copy { max-width: 590px; margin: 17px 0 0; color: #586760; font-size: 16px; line-height: 1.65; }
+    .hero-aside { padding-bottom: 4px; color: var(--muted); font-size: 12px; line-height: 1.6; text-align: right; }
+    .workspace { display: grid; grid-template-columns: minmax(390px, .94fr) minmax(400px, 1.06fr); gap: 23px; align-items: start; padding-bottom: 34px; }
+    .panel { border: 1px solid var(--line); border-radius: 17px; background: var(--paper); overflow: hidden; box-shadow: 0 12px 32px rgb(34 47 39 / 4%); }
+    .panel-head { padding: 19px 22px; border-bottom: 1px solid #e8e8df; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .panel-title { margin: 0; font-size: 14px; letter-spacing: -.01em; }
+    .panel-subtitle { margin: 4px 0 0; font-size: 12px; color: var(--muted); }
+    .step-tag { color: #617068; font-size: 11px; font-weight: 700; }
+    form { padding: 20px 22px 23px; }
+    .group-label { display: flex; gap: 9px; align-items: center; margin: 2px 0 14px; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; font-weight: 760; color: #57705e; }
+    .group-label::after { content: ""; height: 1px; background: #e6e8df; flex: 1; }
+    .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; margin-bottom: 23px; }
+    .field { min-width: 0; }
+    .field.full { grid-column: 1 / -1; }
+    label { display: block; margin: 0 0 6px; color: #34433b; font-size: 12px; font-weight: 650; }
+    .optional { color: #7e8880; font-weight: 450; }
+    input, select, textarea { width: 100%; border: 1px solid #d9ddd5; border-radius: 8px; background: #fff; padding: 10px 11px; color: var(--ink); font-size: 13px; }
+    input, select { min-height: 42px; }
+    textarea { min-height: 80px; resize: vertical; line-height: 1.5; }
+    input::placeholder, textarea::placeholder { color: #919b94; }
+    .hint { margin: 5px 0 0; color: #748079; font-size: 11px; line-height: 1.45; }
+    .form-actions { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 16px; border-top: 1px solid #e9e9e1; }
+    .button { border: 1px solid transparent; border-radius: 8px; min-height: 39px; padding: 0 14px; display: inline-flex; justify-content: center; align-items: center; gap: 7px; cursor: pointer; color: var(--ink); background: #f0f1eb; font-size: 12px; font-weight: 690; transition: background .15s, transform .15s; }
+    .button:hover { background: #e6e9df; transform: translateY(-1px); }
+    .button:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+    .button.primary { color: white; background: var(--green); }
+    .button.primary:hover { background: #173d2b; }
+    .button.subtle { background: white; border-color: #dfe1d9; }
+    .button.small { min-height: 33px; padding-inline: 11px; font-size: 11px; }
+    .preview-area { padding: 23px; background: #f1f0e9; }
+    .preview-note { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 13px; color: #647169; font-size: 11px; }
+    .sample-label { display: none; padding: 5px 8px; border-radius: 20px; color: #644627; background: #f8e9c9; font-size: 10px; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; }
+    .sample-label.visible { display: inline-flex; }
+    .event-card { position: relative; overflow: hidden; padding: clamp(22px, 3vw, 34px); border: 1px solid #e2e4da; border-radius: 14px; background: var(--paper); box-shadow: 0 7px 20px rgb(32 45 37 / 5%); }
+    .event-card::before { content: ""; position: absolute; width: 210px; height: 210px; right: -112px; top: -117px; border-radius: 50%; background: #edf3df; }
+    .card-kicker { position: relative; margin: 0 0 13px; color: #64816a; letter-spacing: .14em; font-size: 10px; text-transform: uppercase; font-weight: 800; }
+    .event-title { position: relative; margin: 0; max-width: 430px; font-size: clamp(26px, 3vw, 38px); line-height: 1.07; letter-spacing: -.055em; font-weight: 680; overflow-wrap: anywhere; }
+    .event-meta { position: relative; display: flex; gap: 8px; flex-wrap: wrap; margin-top: 17px; }
+    .meta-chip { padding: 7px 10px; border-radius: 6px; background: #f0f2ec; color: #43544a; font-size: 11px; font-weight: 600; }
+    .host-note { margin: 19px 0 0; border-left: 3px solid var(--orange); padding: 8px 11px; background: #fff7f1; color: #754a36; font-size: 11px; line-height: 1.5; }
+    .card-section { border-top: 1px solid #e8e9e1; margin-top: 22px; padding-top: 17px; }
+    .card-section h3 { margin: 0 0 9px; display: flex; gap: 8px; align-items: center; color: #4c6b55; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
+    .card-section p { margin: 0; color: #46544c; white-space: pre-line; font-size: 13px; line-height: 1.65; overflow-wrap: anywhere; }
+    .card-section p.empty { color: #8c958e; font-style: italic; }
+    .contact-box { margin-top: 20px; padding: 14px 15px; border-radius: 9px; background: #eff3e9; }
+    .contact-box strong { display: block; margin-bottom: 4px; color: #33543f; font-size: 11px; }
+    .contact-box p { margin: 0; color: #536157; font-size: 12px; overflow-wrap: anywhere; }
+    .preview-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding-top: 15px; }
+    .share-link { display: none; width: 100%; }
+    .share-link.visible { display: block; }
+    .privacy-copy { margin: 11px 1px 0; color: #748079; font-size: 10px; line-height: 1.5; }
+    .trust-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 18px 0 33px; }
+    .trust-item { display: flex; gap: 11px; align-items: flex-start; padding: 13px 15px; border: 1px solid var(--line); border-radius: 10px; background: rgb(255 254 250 / 65%); }
+    .trust-icon { color: #58765e; font-size: 15px; line-height: 1.2; }
+    .trust-item strong { display: block; margin-bottom: 4px; font-size: 11px; }
+    .trust-item span { display: block; color: #6d7871; font-size: 10px; line-height: 1.4; }
+    footer { border-top: 1px solid var(--line); padding: 20px 0 28px; display: flex; justify-content: space-between; align-items: center; gap: 15px; color: #778079; font-size: 11px; }
+    footer a { color: #46634d; text-underline-offset: 3px; }
+    #status { min-height: 19px; margin: 8px 0 0; color: #45684e; font-size: 11px; }
+    #status.error { color: #a53d2f; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    @media (max-width: 920px) {
+      .shell { padding-inline: 24px; }
+      .workspace { grid-template-columns: minmax(320px, .9fr) minmax(320px, 1.1fr); gap: 14px; }
+      .preview-area { padding: 15px; }
+      form { padding-inline: 17px; }
+    }
+    @media (max-width: 720px) {
+      .shell { padding-inline: 17px; }
+      header { height: 68px; }
+      .header-meta { gap: 0; }
+      .header-meta > span:last-child { display: none; }
+      .hero { grid-template-columns: 1fr; padding: 36px 0 24px; }
+      .hero-aside { text-align: left; }
+      .workspace { grid-template-columns: 1fr; }
+      .preview-panel { grid-row: 1; }
+      .trust-row { grid-template-columns: 1fr; gap: 8px; }
+      footer { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 460px) {
+      .field-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .panel-head { padding-inline: 16px; }
+      form { padding-inline: 16px; }
+      .preview-area { padding: 12px; }
+      .event-card { padding: 22px 18px; }
+      .form-actions .button { flex: 1; }
+    }
+    @media print {
+      body { background: white; }
+      header, .hero, .form-panel, .preview-note, .preview-actions, .privacy-copy, .trust-row, footer { display: none !important; }
+      .shell { max-width: none; padding: 0; }
+      .workspace, .preview-panel, .preview-area { display: block; padding: 0; border: 0; box-shadow: none; background: white; }
+      .event-card { border: 1px solid #aaa; box-shadow: none; }
+    }
   </style>
 </head>
 <body>
-  <main><section class="card">
-    <p>ARTCLASS 99 / SLOT 01</p>
-    <h1>Original AI-assisted product in development</h1>
-    <p>Secure MVP foundation for a focused worldwide problem segment.</p>
-    <a href="https://www.instagram.com/amormagics/">Buy or license this project</a>
-  </section></main>
+  <div class="shell">
+    <header>
+      <a class="brand" href="#" aria-label="Gatherwell home">
+        <span class="brand-mark" aria-hidden="true">g</span>
+        <span>gatherwell</span>
+      </a>
+      <div class="header-meta">
+        <span class="privacy-pill"><span aria-hidden="true">●</span> Private until you share</span>
+        <span>Made for thoughtful hosts</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">Good events start before the door</p>
+          <h1 id="page-title">Make room for<br>everyone.</h1>
+          <p class="hero-copy">A clear, honest access brief helps guests know what to expect before they arrive. Share the details you know. Leave the rest open for a conversation.</p>
+        </div>
+        <div class="hero-aside">A small tool for community hosts<br>and the people they welcome.</div>
+      </section>
+
+      <div class="workspace">
+        <section class="panel form-panel" aria-labelledby="form-title">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title" id="form-title">Build your access brief</h2>
+              <p class="panel-subtitle">A few practical details make planning easier.</p>
+            </div>
+            <span class="step-tag">NO ACCOUNT</span>
+          </div>
+          <form id="brief-form">
+            <p class="group-label">The gathering</p>
+            <div class="field-grid">
+              <div class="field full">
+                <label for="event_name">Event name <span class="optional">(required)</span></label>
+                <input id="event_name" name="event_name" maxlength="120" required placeholder="e.g. Sunday makers' table">
+              </div>
+              <div class="field">
+                <label for="event_date">Date</label>
+                <input id="event_date" name="event_date" type="date">
+              </div>
+              <div class="field">
+                <label for="start_time">Start time <span class="optional">(optional)</span></label>
+                <input id="start_time" name="start_time" maxlength="40" placeholder="e.g. Doors at 10:30">
+              </div>
+              <div class="field">
+                <label for="venue">Venue</label>
+                <input id="venue" name="venue" maxlength="120" placeholder="Venue or space name">
+              </div>
+              <div class="field">
+                <label for="address">Address <span class="optional">(optional)</span></label>
+                <input id="address" name="address" maxlength="240" placeholder="Street, city, postcode">
+              </div>
+            </div>
+
+            <p class="group-label">Getting in and getting settled</p>
+            <div class="field-grid">
+              <div class="field">
+                <label for="step_free">Step-free entrance</label>
+                <select id="step_free" name="step_free">
+                  <option value="unknown">Not sure yet</option>
+                  <option value="yes">Yes, the route is step-free</option>
+                  <option value="partial">Partly — details below</option>
+                  <option value="no">No — details below</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="seating">Seating <span class="optional">(optional)</span></label>
+                <input id="seating" name="seating" maxlength="600" placeholder="Chairs, benches, reserved seats…">
+              </div>
+              <div class="field full">
+                <label for="arrival">Arrival and entrance <span class="optional">(optional)</span></label>
+                <textarea id="arrival" name="arrival" maxlength="1000" placeholder="Where is the entrance? What should guests expect on the way in?"></textarea>
+                <p class="hint">Be specific about steps, lifts, door widths, and who can help.</p>
+              </div>
+              <div class="field">
+                <label for="toilets">Toilets <span class="optional">(optional)</span></label>
+                <textarea id="toilets" name="toilets" maxlength="600" placeholder="Location, step-free route, facilities…"></textarea>
+              </div>
+              <div class="field">
+                <label for="sensory">Sound and atmosphere <span class="optional">(optional)</span></label>
+                <textarea id="sensory" name="sensory" maxlength="800" placeholder="Music, lighting, crowd, quiet space…"></textarea>
+              </div>
+              <div class="field full">
+                <label for="other_access">Other access notes <span class="optional">(optional)</span></label>
+                <textarea id="other_access" name="other_access" maxlength="1200" placeholder="Captioning, interpretation, service animals, dietary information, or other useful details…"></textarea>
+              </div>
+            </div>
+
+            <p class="group-label">A real person to ask</p>
+            <div class="field-grid">
+              <div class="field full">
+                <label for="contact">Host contact <span class="optional">(optional, becomes public when shared)</span></label>
+                <input id="contact" name="contact" maxlength="160" placeholder="An email address or contact link">
+                <p class="hint">Only include contact details you are comfortable publishing.</p>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button class="button primary" type="button" id="share-button">↗&nbsp; Share brief</button>
+              <button class="button" type="button" id="save-button">Save on this device</button>
+              <button class="button" type="button" id="load-button">Load saved brief</button>
+              <button class="button subtle" type="button" id="reset-button">New brief</button>
+            </div>
+            <p id="status" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <section class="panel preview-panel" aria-labelledby="preview-title">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title" id="preview-title">A guest's view</h2>
+              <p class="panel-subtitle">Your details, shaped into a calm access page.</p>
+            </div>
+            <span class="step-tag">LIVE PREVIEW</span>
+          </div>
+          <div class="preview-area">
+            <div class="preview-note">
+              <span>Preview updates as you write</span>
+              <span class="sample-label visible" id="sample-label">Example</span>
+            </div>
+            <article class="event-card" aria-label="Event access brief preview">
+              <p class="card-kicker">A note for your visit</p>
+              <h2 class="event-title" id="preview-name">Sunday at the Makers' Table</h2>
+              <div class="event-meta" id="preview-meta"></div>
+              <p class="host-note">These are details shared by the event host, not an accessibility certification. If something is unclear, please ask.</p>
+              <section class="card-section">
+                <h3><span aria-hidden="true">01</span> Arriving</h3>
+                <p id="preview-arrival"></p>
+              </section>
+              <section class="card-section">
+                <h3><span aria-hidden="true">02</span> Step-free route</h3>
+                <p id="preview-step-free"></p>
+              </section>
+              <section class="card-section">
+                <h3><span aria-hidden="true">03</span> Seating and facilities</h3>
+                <p id="preview-facilities"></p>
+              </section>
+              <section class="card-section">
+                <h3><span aria-hidden="true">04</span> Sound and atmosphere</h3>
+                <p id="preview-sensory"></p>
+              </section>
+              <section class="card-section">
+                <h3><span aria-hidden="true">05</span> More access notes</h3>
+                <p id="preview-other"></p>
+              </section>
+              <div class="contact-box" id="contact-box">
+                <strong>A person to ask</strong>
+                <p id="preview-contact"></p>
+              </div>
+            </article>
+            <div class="preview-actions">
+              <button class="button small" type="button" id="copy-button">Copy share link</button>
+              <button class="button small" type="button" id="download-button">Download JSON</button>
+              <button class="button small" type="button" id="print-button">Print</button>
+              <label class="sr-only" for="share-link">Share link</label>
+              <input class="share-link" id="share-link" readonly aria-describedby="share-help">
+            </div>
+            <p class="privacy-copy" id="share-help">Sharing puts the details you entered in the link itself. Nothing is sent to Gatherwell or saved on a server. Anyone with the link can see it.</p>
+          </div>
+        </section>
+      </div>
+
+      <section class="trust-row" aria-label="How Gatherwell works">
+        <div class="trust-item"><span class="trust-icon" aria-hidden="true">◌</span><div><strong>Honest by design</strong><span>Host-reported details, never a promise of universal access.</span></div></div>
+        <div class="trust-item"><span class="trust-icon" aria-hidden="true">⌂</span><div><strong>Private by default</strong><span>Your draft stays in this browser until you choose to share it.</span></div></div>
+        <div class="trust-item"><span class="trust-icon" aria-hidden="true">↗</span><div><strong>Easy to pass along</strong><span>One compact page for an event email, invite, or group chat.</span></div></div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Gatherwell is an early prototype. Details should be checked with the host.</span>
+      <a href="https://www.instagram.com/amormagics/">Ask about buying or licensing this project ↗</a>
+    </footer>
+  </div>
+  <script>
+    (() => {
+      const form = document.querySelector("#brief-form");
+      const fields = [...form.querySelectorAll("input, select, textarea")];
+      const status = document.querySelector("#status");
+      const sampleLabel = document.querySelector("#sample-label");
+      const shareLink = document.querySelector("#share-link");
+      const sample = {
+        event_name: "Sunday at the Makers' Table",
+        event_date: "2026-12-13",
+        start_time: "Doors at 10:30",
+        venue: "Aster Commons",
+        address: "18 Willow Lane, Brighton",
+        step_free: "partial",
+        arrival: "Use the garden entrance on Willow Lane. There is one 8 cm threshold at the door; a host will be there from 10:15. The main entrance has three steps.",
+        seating: "Chairs with backs are available throughout. Please ask a host if you would like a seat near the entrance.",
+        toilets: "Toilets are on the ground floor. The accessible toilet is 12 metres from the main room; the door is 82 cm wide.",
+        sensory: "The room is usually lively from 11:00–12:00. No amplified music. A small quiet room is available beside reception.",
+        other_access: "Please email ahead for large-print activity sheets. Assistance dogs are welcome.",
+        contact: "hello@astercommons.example"
+      };
+
+      const getBrief = () => Object.fromEntries(fields.map((field) => [field.name, field.value.trim()]));
+      const setBrief = (brief) => fields.forEach((field) => {
+        if (Object.hasOwn(brief, field.name)) field.value = brief[field.name];
+      });
+      const isValidBrief = (brief) => {
+        if (!brief || typeof brief !== "object" || Array.isArray(brief)) return false;
+        return fields.every((field) => {
+          if (!Object.hasOwn(brief, field.name)) return true;
+          const value = brief[field.name];
+          return typeof value === "string"
+            && (field.maxLength < 0 || value.length <= field.maxLength)
+            && (field.name !== "step_free" || ["unknown", "yes", "partial", "no"].includes(value))
+            && (field.name !== "event_date" || !value || /^\d{4}-\d{2}-\d{2}$/.test(value));
+        }) && Object.keys(brief).every((key) => fields.some((field) => field.name === key));
+      };
+      const setCopy = (id, value, emptyText) => {
+        const node = document.getElementById(id);
+        node.textContent = value || emptyText;
+        node.classList.toggle("empty", !value);
+      };
+      const dateLabel = (value) => {
+        if (!value) return "";
+        const parsed = new Date(`${value}T12:00:00`);
+        return Number.isNaN(parsed.getTime()) ? value : new Intl.DateTimeFormat(undefined, {
+          weekday: "short", day: "numeric", month: "short", year: "numeric"
+        }).format(parsed);
+      };
+      const stepLabel = (value) => ({
+        yes: "The host says the route is step-free.",
+        partial: "The route is partly step-free. See the arrival notes for details.",
+        no: "The host says the route is not step-free. See the arrival notes for details.",
+        unknown: "The host has not confirmed whether the route is step-free."
+      })[value] || "The host has not confirmed whether the route is step-free.";
+
+      const render = () => {
+        const brief = getBrief();
+        document.querySelector("#preview-name").textContent = brief.event_name || "Your event name";
+        const metadata = [dateLabel(brief.event_date), brief.start_time, brief.venue, brief.address].filter(Boolean);
+        const meta = document.querySelector("#preview-meta");
+        meta.replaceChildren(...metadata.map((item) => {
+          const chip = document.createElement("span");
+          chip.className = "meta-chip";
+          chip.textContent = item;
+          return chip;
+        }));
+        setCopy("preview-arrival", brief.arrival, "Add entrance and arrival details so guests can picture the route.");
+        setCopy("preview-step-free", stepLabel(brief.step_free), "");
+        const facilities = [
+          brief.seating && `Seating: ${brief.seating}`,
+          brief.toilets && `Toilets: ${brief.toilets}`
+        ].filter(Boolean).join("\n\n");
+        setCopy("preview-facilities", facilities, "Add what you know about seating and toilets.");
+        setCopy("preview-sensory", brief.sensory, "Share what guests may notice about sound, light, or crowds.");
+        setCopy("preview-other", brief.other_access, "Add other practical details, or leave this blank.");
+        const contactBox = document.querySelector("#contact-box");
+        document.querySelector("#preview-contact").textContent = brief.contact || "Add a host contact before sharing, if you can.";
+        contactBox.classList.toggle("empty", !brief.contact);
+      };
+
+      const encode = (brief) => {
+        const bytes = new TextEncoder().encode(JSON.stringify(brief));
+        let binary = "";
+        bytes.forEach((byte) => { binary += String.fromCharCode(byte); });
+        return btoa(binary).replaceAll("+", "-").replaceAll("/", "_").replaceAll("=", "");
+      };
+      const decode = (token) => {
+        const base64 = token.replaceAll("-", "+").replaceAll("_", "/");
+        const binary = atob(base64 + "=".repeat((4 - base64.length % 4) % 4));
+        const bytes = Uint8Array.from(binary, (char) => char.charCodeAt(0));
+        return JSON.parse(new TextDecoder().decode(bytes));
+      };
+      const announce = (message, isError = false) => {
+        status.textContent = message;
+        status.classList.toggle("error", isError);
+      };
+
+      fields.forEach((field) => field.addEventListener("input", () => {
+        sampleLabel.classList.remove("visible");
+        shareLink.classList.remove("visible");
+        render();
+      }));
+      fields.forEach((field) => field.addEventListener("change", render));
+
+      document.querySelector("#share-button").addEventListener("click", async () => {
+        if (!form.reportValidity()) return;
+        const brief = getBrief();
+        if (!window.confirm("The event details in this brief will be included in the share link. Anyone with the link can read them. Share this brief?")) return;
+        const url = new URL(window.location.href);
+        url.hash = encode(brief);
+        shareLink.value = url.toString();
+        shareLink.classList.add("visible");
+        try {
+          await navigator.clipboard.writeText(url.toString());
+          announce("Share link copied. Only share it with people who should see these details.");
+        } catch {
+          shareLink.focus();
+          shareLink.select();
+          announce("Your link is ready. Copy the selected link to share it.");
+        }
+      });
+
+      document.querySelector("#copy-button").addEventListener("click", async () => {
+        if (!form.reportValidity()) return;
+        const url = new URL(window.location.href);
+        url.hash = encode(getBrief());
+        shareLink.value = url.toString();
+        shareLink.classList.add("visible");
+        try {
+          await navigator.clipboard.writeText(url.toString());
+          announce("Share link copied.");
+        } catch {
+          shareLink.focus();
+          shareLink.select();
+          announce("Your link is ready. Copy the selected link to share it.");
+        }
+      });
+
+      document.querySelector("#save-button").addEventListener("click", () => {
+        try {
+          localStorage.setItem("gatherwell-draft-v1", JSON.stringify(getBrief()));
+          document.querySelector("#load-button").disabled = false;
+          announce("Draft saved in this browser only.");
+        } catch {
+          announce("This browser could not save the draft. You can still download it.", true);
+        }
+      });
+      document.querySelector("#load-button").addEventListener("click", () => {
+        try {
+          const saved = localStorage.getItem("gatherwell-draft-v1");
+          if (!saved) {
+            announce("There is no saved brief in this browser yet.", true);
+            return;
+          }
+          const brief = JSON.parse(saved);
+          if (!isValidBrief(brief)) {
+            announce("The saved brief is invalid and was not loaded.", true);
+            return;
+          }
+          setBrief(brief);
+          sampleLabel.classList.remove("visible");
+          render();
+          announce("Saved brief loaded from this browser.");
+        } catch {
+          announce("This browser could not load the saved brief.", true);
+        }
+      });
+      document.querySelector("#reset-button").addEventListener("click", () => {
+        form.reset();
+        sampleLabel.classList.remove("visible");
+        shareLink.classList.remove("visible");
+        announce("New blank brief ready.");
+        render();
+        document.querySelector("#event_name").focus();
+      });
+      document.querySelector("#download-button").addEventListener("click", () => {
+        const file = new Blob([JSON.stringify(getBrief(), null, 2)], { type: "application/json" });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(file);
+        link.download = "gatherwell-access-brief.json";
+        link.click();
+        URL.revokeObjectURL(link.href);
+        announce("Brief downloaded to this device.");
+      });
+      document.querySelector("#print-button").addEventListener("click", () => window.print());
+
+      if (window.location.hash.length > 1) {
+        try {
+          if (window.location.hash.length > 12000) throw new Error("Share link is too large");
+          const shared = decode(window.location.hash.slice(1));
+          if (isValidBrief(shared)) {
+            setBrief(shared);
+            sampleLabel.classList.remove("visible");
+            announce("Shared brief loaded. It is still only in this browser.");
+          } else {
+            announce("This share link contains invalid details. Ask the host for a new one.", true);
+          }
+        } catch {
+          announce("This share link could not be read. Ask the host for a new one.", true);
+        }
+      } else {
+        setBrief(sample);
+      }
+      try {
+        document.querySelector("#load-button").disabled = !localStorage.getItem("gatherwell-draft-v1");
+      } catch {
+        document.querySelector("#load-button").disabled = true;
+      }
+      render();
+    })();
+  </script>
 </body>
 </html>
